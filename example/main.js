@@ -66,6 +66,26 @@ function saveScore(nickname, score, maxScore) {
     });
 }
 
+function restartGame() {
+    $('#all-words-container, #results-leaderboard').hide();
+    $('#map').html('').show();
+    $('#control-start').hide();
+    $('#map').kalambeer('init');
+}
+
+var newBoardConfirmTimer = null;
+
+function resetNewBoardButton() {
+    clearTimeout(newBoardConfirmTimer);
+    newBoardConfirmTimer = null;
+    $('#btn-new-board').removeClass('is-confirming').find('.btn-label').text('Nowa plansza');
+}
+
+function setPlaying(isPlaying) {
+    $('#view-game').toggleClass('is-playing', isPlaying);
+    resetNewBoardButton();
+}
+
 function startGame(dictChoice) {
     $('#dict-choice').hide();
     $('#game-loader').show();
@@ -91,8 +111,10 @@ function startGame(dictChoice) {
             $('#save-score-status').hide();
             // Clear any leftover highlight from a previous game's successful save
             $('#results-lb-body tr, #page-lb-body tr').removeClass('lb-highlight');
+            setPlaying(true);
         },
         endCallback: function() {
+            setPlaying(false);
             currentMaxScore = parseInt($('#max-score').text());
             currentScore = parseInt($('#score').text());
             $('#percent-score').html(((currentScore / currentMaxScore) * 100).toFixed(2) + '%');
@@ -156,9 +178,19 @@ $(document).ready(function() {
 
     $(document).on('click', '.btn-restart', function(e) {
         e.preventDefault();
-        $('#all-words-container, #results-leaderboard').hide();
-        $('#map').html('').show();
-        $('#control-start').hide();
-        $('#map').kalambeer('init');
+        restartGame();
+    });
+
+    // Two-step confirmation (only when words were already found) instead of a modal
+    $('#btn-new-board').on('click', function() {
+        var $btn = $(this);
+        var hasProgress = $('#found-words').text().trim().length > 0;
+        if (hasProgress && !$btn.hasClass('is-confirming')) {
+            $btn.addClass('is-confirming').find('.btn-label').text('Na pewno? Kliknij ponownie');
+            newBoardConfirmTimer = setTimeout(resetNewBoardButton, 3000);
+            return;
+        }
+        resetNewBoardButton();
+        restartGame();
     });
 });
