@@ -24,7 +24,7 @@
         plugin.canvasMap = plugin.$element[0].getContext('2d');
         plugin.cellsAccessMatrix = [];
         plugin.wordsPaths = {};
-        plugin.time = plugin.settings.time;
+        plugin.time = 0;
         plugin.counter = false;
         plugin.wordPathLastTime = 0;
         plugin.wordPathAccumulatedTime = 0;
@@ -710,6 +710,14 @@
                 plugin.score += (length-2)*(length-2);
             }
             $(plugin.settings.scoreSelector).text(plugin.score);
+            plugin.updateProgress();
+        },
+        updateProgress: function() {
+            const plugin = this;
+            const percent = plugin.maxScore > 0 ? (plugin.score / plugin.maxScore) * 100 : 0;
+            $(plugin.settings.progressFillSelector).css('width', percent.toFixed(2) + '%');
+            $(plugin.settings.progressTextSelector).text(percent.toFixed(2) + '%');
+            $(plugin.settings.progressFillSelector).parent().attr('aria-valuenow', percent.toFixed(2));
         },
         calculateMaxScore: function() {
             const plugin = this;
@@ -719,6 +727,8 @@
                 plugin.maxScore += scoreForWord;
             }
             $(plugin.settings.maxScoreSelector).text(plugin.maxScore);
+            plugin.updateProgress();
+            plugin.time = Math.min(420, 150 + Math.floor(plugin.maxScore / 500) * 30);
         },
         updateCounter: function() {
             const plugin = this;
@@ -774,7 +784,8 @@
             $(plugin.settings.scoreSelector).text(plugin.score);
             plugin.maxScore = 0;
             $(plugin.settings.maxScoreSelector).text(plugin.maxScore);
-            plugin.time = plugin.settings.time;
+            plugin.updateProgress();
+            plugin.time = 0;
             if(plugin.counter !== false) {
                 clearInterval(plugin.counter);
                 plugin.counter = false;
@@ -889,6 +900,8 @@
             'scoreSelector' : '#score',
             'timerSelector' : '#timer',
             'maxScoreSelector' : '#max-score',
+            'progressFillSelector' : '#progress-fill',
+            'progressTextSelector' : '#progress-text',
             'foundWordsSelector': '#found-words',
             'currentWordSelector': '#current-word',
             'allWordsSelector': '#all-words-list',
@@ -896,7 +909,6 @@
             'dictionaryFullPath' : 'data/dict_tree_basic_compressed',
             'probabilityBasicPath' : 'data/probabilities/probability_basic.json',
             'probabilityFullPath' : 'data/probabilities/probability_full.json',
-            'time': 120, //in seconds
             'timeForShowingCorrectWord': 350, //in miliseconds
             'wordPathAnimationStep': 350, //in miliseconds - step between word path cells in animation
             initCallback: function() { },
