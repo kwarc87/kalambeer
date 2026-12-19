@@ -113,8 +113,10 @@ function startGame(dictChoice) {
             $('#results-lb-body tr, #page-lb-body tr').removeClass('lb-highlight');
             setPlaying(true);
         },
-        endCallback: function() {
+        endCallback: function(allWords, foundWords) {
             setPlaying(false);
+            $('#legend-found-count').text(foundWords.length);
+            $('#legend-missed-count').text(allWords.length - foundWords.length);
             currentMaxScore = parseInt($('#max-score').text());
             currentScore = parseInt($('#score').text());
             $('#percent-score').html(((currentScore / currentMaxScore) * 100).toFixed(2) + '%');

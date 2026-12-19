@@ -75,11 +75,26 @@
                                 <h4 class="current-word" id="current-word"></h4>
                                 <canvas class="map" id="map"></canvas>
                                 <div id="results2" class="results results-second" style="display:none">
-                                    <div>
-                                      <a id="word-meaning" href="" target="_blank" class="btn">Sprawdź znaczenie słowa </a>
+                                    <div class="word-details" aria-live="polite">
+                                        <div class="word-details-info">
+                                            <span id="word-details-word" class="word-details-word"></span>
+                                            <span id="word-details-meta" class="word-details-meta"></span>
+                                        </div>
+                                        <a id="word-meaning" href="https://sjp.pl/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn-meaning" title="Otwiera sjp.pl w nowej karcie">
+                                            <span class="btn-label">Znaczenie w SJP</span>
+                                            <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                                        </a>
                                     </div>
                                     <div id="all-words-container" class="all-words" style="display:none">
-                                        <h4 class="text-center">Znalezione słowa:</h4>
+                                        <h4 class="text-center">Wszystkie słowa na planszy</h4>
+                                        <p class="all-words-hint">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10V9a2 2 0 0 1 4 0v2"/><path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4.6 15.6a1.9 1.9 0 0 1 2.8-2.6L9 14.5"/></svg>
+                                            Kliknij słowo, aby zobaczyć jego ścieżkę na planszy i sprawdzić znaczenie
+                                        </p>
+                                        <div class="all-words-legend">
+                                            <span><i class="legend-swatch legend-swatch--found"></i><span>znalezione (<span id="legend-found-count">0</span>)</span></span>
+                                            <span><i class="legend-swatch legend-swatch--missed"></i><span>pominięte (<span id="legend-missed-count">0</span>)</span></span>
+                                        </div>
                                         <div id="all-words-list"></div>
                                     </div>
                                 </div>

@@ -100,7 +100,10 @@ $('#canvas-element').kalambeer('init');
 | `timerSelector` | `'#timer'` | Element updated with the remaining time |
 | `foundWordsSelector` | `'#found-words'` | Element updated with the count of found words |
 | `currentWordSelector` | `'#current-word'` | Element updated with the word currently being drawn |
-| `allWordsSelector` | `'#all-words-list'` | Element populated with all valid words at game end |
+| `allWordsSelector` | `'#all-words-list'` | Element populated with all valid words at game end (clickable tiles that draw the word's path) |
+| `meaningWordSelector` | `'#word-meaning'` | Link whose `href` is set to the selected word's sjp.pl page |
+| `selectedWordSelector` | `'#word-details-word'` | Element updated with the word selected in the end-of-game list |
+| `selectedWordMetaSelector` | `'#word-details-meta'` | Element updated with the selected word's points and found/missed status |
 
 ### Minimal example
 

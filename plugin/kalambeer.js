@@ -798,11 +798,9 @@
         showAllWords: function() {
             const plugin = this;
             for (let i = 0; i < plugin.existingWords.length; i++) {
-                if (plugin.userWordsSet.has(plugin.existingWords[i])) {
-                    $(plugin.settings.allWordsSelector).append(`<span class='word active'>${plugin.existingWords[i]}</span>`)
-                } else {
-                    $(plugin.settings.allWordsSelector).append(`<span class='word'>${plugin.existingWords[i]}</span>`)
-                }
+                const word = plugin.existingWords[i];
+                const stateClass = plugin.userWordsSet.has(word) ? ' active' : '';
+                $(plugin.settings.allWordsSelector).append(`<button type="button" class="word${stateClass}" aria-pressed="false">${word}</button>`);
             }
         },
         clearDrawingPath: function() {
@@ -845,10 +843,14 @@
                 e.preventDefault();
                 plugin.clearDrawingPath();
                 plugin.clearPath();
-                $(plugin.settings.allWordsSelector).find('.word').removeClass('checking');
-                $(this).addClass('checking');
+                $(plugin.settings.allWordsSelector).find('.word').removeClass('checking').attr('aria-pressed', 'false');
+                $(this).addClass('checking').attr('aria-pressed', 'true');
                 const word = $(this).text();
-                $(plugin.settings.meaningWordSelector).attr('href', `https://sjp.pl/${word.toLowerCase()}`);
+                const points = (word.length-2)*(word.length-2);
+                const status = plugin.userWordsSet.has(word) ? 'znalezione' : 'pominięte';
+                $(plugin.settings.selectedWordSelector).text(word);
+                $(plugin.settings.selectedWordMetaSelector).text(`${points} pkt · ${status}`);
+                $(plugin.settings.meaningWordSelector).attr('href', `https://sjp.pl/${encodeURIComponent(word.toLowerCase())}`);
                 const wordPath = plugin.wordsPaths[word];
                 for (let i = 0; i < wordPath.length; i++) {
                     const x = wordPath[i].x;
@@ -906,6 +908,8 @@
             'currentWordSelector': '#current-word',
             'allWordsSelector': '#all-words-list',
             'meaningWordSelector': '#word-meaning',
+            'selectedWordSelector': '#word-details-word',
+            'selectedWordMetaSelector': '#word-details-meta',
             'dictionaryFullPath' : 'data/dict_tree_basic_compressed',
             'probabilityBasicPath' : 'data/probabilities/probability_basic.json',
             'probabilityFullPath' : 'data/probabilities/probability_full.json',
